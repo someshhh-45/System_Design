@@ -46,7 +46,7 @@ Every attribute and method has a visibility prefix:
 |---|---|---|
 | `+` | Public | Accessible from anywhere |
 | `-` | Private | Accessible only within the class |
-| `#` | Protected | Accessible within the class and its subclasses |
+| `#` | Protected | Accessible within the class and its subclasses (and within the same package in Java) |
 | `~` | Package | Accessible within the same package |
 
 ---
@@ -76,7 +76,7 @@ visibility name(paramName: Type): ReturnType
 
 ## Abstract Classes, Interfaces & Enumerations
 
-![Abstract Class, Interface, Enumeration](02_abstract_interface_enum.png)
+![Abstract Class, Interface, Enumeration](02_abstract_interface_enum_corrected.svg)
 
 **Abstract Class**
 - Cannot be instantiated directly
@@ -85,14 +85,14 @@ visibility name(paramName: Type): ReturnType
 - Subclasses must implement all abstract methods
 
 **Interface**
-- A pure contract — defines method signatures only, no implementation
+- Defines a contract; Java interfaces can also include default, static, and private methods with implementations
 - Marked with the `«interface»` stereotype
 - A class that implements it shows a **dashed line with hollow triangle** (realization)
 
 **Enumeration**
 - A fixed set of named constants
 - Marked with the `«enumeration»` stereotype
-- No methods, only constant values listed in the attributes section
+- Can also declare fields, constructors, and methods in Java
 
 ---
 
@@ -112,7 +112,7 @@ Class diagrams can be drawn at three levels of detail depending on the purpose:
 
 ## Relationships Between Classes
 
-![All Relationships](03_all_relationships.png)
+![All Relationships](03_all_relationships_corrected.svg)
 
 ---
 
@@ -169,7 +169,7 @@ Class diagrams can be drawn at three levels of detail depending on the purpose:
 
 This diagram shows:
 - `Member` has a **composition** relationship with `Loan` and `LibraryCard` — both cease to exist without the member
-- `Book` is linked to `Loan` via **association** — a book can have many loans over time
+- `Book` is linked to `Member` via **association** in this diagram; loan history is represented separately by `Loan`
 - `Librarian` has a **dependency** on `Book` — it manages books but doesn't own them
 
 ---
