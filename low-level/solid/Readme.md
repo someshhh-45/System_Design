@@ -49,6 +49,8 @@ class Square implements Drawable {
 }
 ```
 
+**Code explanation:** Both `Circle` and `Square` fulfill the `Drawable` contract, so callers use the same methods regardless of the concrete shape.
+
 ---
 
 ## 2. Contract (Design by Contract)
@@ -78,6 +80,8 @@ interface BankAccount {
     void withdraw(double amount);
 }
 ```
+
+**Code explanation:** `withdraw` requires a valid positive amount, promises to reduce the balance accordingly, and must keep the balance non-negative.
 
 ---
 
@@ -111,6 +115,8 @@ class Bird {
 class Penguin extends Bird { Penguin() { flyBehavior = new CannotFly(); } }
 class Eagle   extends Bird { Eagle()   { flyBehavior = new CanFly(); } }
 ```
+
+**Code explanation:** `Penguin extends Bird` inherits a flying ability it cannot use; composing `FlyBehavior` lets each bird choose an appropriate behavior.
 
 ---
 
@@ -177,6 +183,8 @@ class Employee {
 }
 ```
 
+**Code explanation:** `Employee` mixes payroll calculation, database storage, and reporting, so unrelated changes affect the same class.
+
 ```java
 // ✅ GOOD — Each class has exactly one job
 class Employee {                    // Domain entity
@@ -193,6 +201,8 @@ class EmployeeReportFormatter {     // Only formatting
     String generate(Employee e) { ... }
 }
 ```
+
+**Code explanation:** Payroll stays in `Employee`, persistence moves to `EmployeeRepository`, and formatting moves to `EmployeeReportFormatter`.
 
 ---
 
@@ -257,6 +267,8 @@ class DiscountCalculator {
 }
 ```
 
+**Code explanation:** Each additional discount type requires editing `DiscountCalculator`, risking changes to existing behavior.
+
 ```java
 // ✅ GOOD — Add new discounts by adding new classes, never modifying old
 interface DiscountStrategy {
@@ -280,6 +292,8 @@ class PriceCalculator {     // Closed for modification ✅
     }
 }
 ```
+
+**Code explanation:** A new discount implements `DiscountStrategy`; `PriceCalculator` remains unchanged because it depends only on the interface.
 
 ---
 
@@ -351,6 +365,8 @@ void testRectangle(Rectangle r) {
 }
 ```
 
+**Code explanation:** `Rectangle.setWidth` promises to change only width and `setHeight` only height, but `Square` changes both; the expected area `20` becomes `16`, breaking the parent's postconditions.
+
 ```java
 // ✅ FIX — Use abstraction instead of wrong inheritance
 interface Shape { int area(); }
@@ -367,6 +383,8 @@ class Square implements Shape {   // Independent class ✅
     public int area() { return side * side; }
 }
 ```
+
+**Code explanation:** `Rectangle` and `Square` independently implement `Shape.area()`, preserving the common contract without inheriting incompatible setters.
 
 ---
 
@@ -419,6 +437,8 @@ class Robot implements Worker {
 }
 ```
 
+**Code explanation:** `Robot` must implement `eat()` and `sleep()` even though those operations are unsupported, so the broad `Worker` contract does not fit it.
+
 ```java
 // ✅ GOOD — Segregated interfaces, each class implements only what it needs
 interface Workable  { void work(); }
@@ -435,6 +455,8 @@ class Human implements Workable, Feedable, Sleepable {
     void sleep() { ... }
 }
 ```
+
+**Code explanation:** Splitting the interface into focused capabilities allows `Robot` to implement only `Workable`, while `Human` implements all three.
 
 ---
 
@@ -502,6 +524,8 @@ class OrderService {  // High-level — has a problem!
 // Problem: Can't switch to MongoDB. Can't mock in tests.
 ```
 
+**Code explanation:** `OrderService` constructs `MySQLOrderRepository` directly, coupling high-level business logic to one database implementation and complicating testing.
+
 ```java
 // ✅ GOOD — Both depend on abstraction (interface)
 interface OrderRepository {          // Abstraction
@@ -525,6 +549,8 @@ class OrderService {  // High-level — clean ✅
 OrderService svc = new OrderService(new MySQLOrderRepository());
 OrderService svc = new OrderService(new MongoOrderRepository()); // ← no change to OrderService
 ```
+
+**Code explanation:** `OrderService` accepts the `OrderRepository` abstraction through its constructor, so MySQL, MongoDB, or a test double can be injected without changing business logic.
 
 ---
 
